@@ -20,10 +20,10 @@ Queue file schema:
         guard_pattern: "train.py"
 
 Usage:
-    python queue_runner.py --queue /path/to/queue.yaml                 # foreground
-    python queue_runner.py --queue /path/to/queue.yaml --daemon        # background
-    python queue_runner.py --queue /path/to/queue.yaml --status        # check
-    python queue_runner.py --queue /path/to/queue.yaml --stop          # stop daemon
+    python dabbawala.py --queue /path/to/queue.yaml                 # foreground
+    python dabbawala.py --queue /path/to/queue.yaml --daemon        # background
+    python dabbawala.py --queue /path/to/queue.yaml --status        # check
+    python dabbawala.py --queue /path/to/queue.yaml --stop          # stop daemon
 
 Daemon state (log + PID) is written next to the queue file as
 ``<queue-stem>_runner.log`` and ``<queue-stem>_runner.pid``.

@@ -1,15 +1,19 @@
-# queue_runner
+# dabbawala
 
-Project-agnostic experiment queue runner. One persistent daemon walks a
+> Named after Mumbai's [dabbawalas](https://en.wikipedia.org/wiki/Dabbawala) —
+> the lunchbox-delivery network famous for picking up thousands of items,
+> routing them in strict order, and never losing one.
+
+A project-agnostic experiment queue runner. One persistent daemon walks a
 shared `queue.yaml`, runs each `pending` job in its declared `project_root`,
 and updates the file in place.
 
 ## Files
 
-- `queue_runner.py` — the runner
-- `queue.yaml` — the shared queue (jobs from any project)
-- `queue_runner.log` — daemon stdout (created on first run)
-- `queue_runner.pid` — running daemon's PID (created on first run)
+- `dabbawala.py` — the runner
+- `queue.yaml` — the shared queue (jobs from any project; gitignored)
+- `<queue-stem>_runner.log` — daemon stdout (gitignored)
+- `<queue-stem>_runner.pid` — running daemon's PID (gitignored)
 
 ## Queue schema
 
@@ -35,16 +39,16 @@ useful for sequencing across externally-launched processes.
 
 ```bash
 # Check status (does not require a daemon to be running)
-python queue_runner.py --queue queue.yaml --status
+python dabbawala.py --queue queue.yaml --status
 
 # Start daemon
-python queue_runner.py --queue queue.yaml --daemon
+python dabbawala.py --queue queue.yaml --daemon
 
 # Stop daemon (lets the current job finish)
-python queue_runner.py --queue queue.yaml --stop
+python dabbawala.py --queue queue.yaml --stop
 
 # Run in foreground (debugging)
-python queue_runner.py --queue queue.yaml
+python dabbawala.py --queue queue.yaml
 ```
 
 ## Notes
@@ -57,3 +61,7 @@ python queue_runner.py --queue queue.yaml
 - `guard_pattern` is passed to `pgrep -f`; the runner waits until no other
   matching process (excluding itself) is running before starting a job.
 - On crash/restart, any `running` job is reset to `pending` and re-tried.
+
+## Requires
+
+Python 3.10+ and `PyYAML`.
