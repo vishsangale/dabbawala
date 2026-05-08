@@ -1,0 +1,8 @@
+# Local queue state (per-machine, not shared)
+queue.yaml
+*_runner.log
+*_runner.pid
+
+# Python
+__pycache__/
+*.pyc
