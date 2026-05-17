@@ -133,7 +133,7 @@ def print_status(queue_path: Path, pid_file: Path, log_file: Path) -> None:
     print("-" * 60)
     for job in jobs:
         print(status_line(job))
-    pending = sum(1 for j in jobs if j.get("status") == "pending")
+    pending = sum(1 for j in jobs if j.get("status", "pending") == "pending")
     running = sum(1 for j in jobs if j.get("status") == "running")
     done    = sum(1 for j in jobs if j.get("status") == "done")
     failed  = sum(1 for j in jobs if j.get("status") == "failed")
@@ -157,7 +157,7 @@ def print_status(queue_path: Path, pid_file: Path, log_file: Path) -> None:
 
 def next_pending(data: dict):
     for i, job in enumerate(data["jobs"]):
-        if job.get("status") == "pending":
+        if job.get("status", "pending") == "pending":
             return i, job
     return None, None
 
