@@ -147,7 +147,12 @@ def print_status(queue_path: Path, pid_file: Path, log_file: Path) -> None:
         except OSError:
             print(f"  daemon NOT running (stale PID file: {pid})")
     else:
-        print("  daemon not started")
+        # No PID file -- foreground runner won't have written one. Scan for it.
+        pids = matching_pids(f"dabbawala.py.*--queue {queue_path}")
+        if pids:
+            print(f"  runner active in foreground (PID {pids[0]}, no PID file)")
+        else:
+            print("  daemon not started")
     print()
 
 
