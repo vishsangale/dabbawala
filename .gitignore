@@ -1,5 +1,7 @@
 # Local queue state (per-machine, not shared)
 queue.yaml
+queue.yaml.bak-*
+queue_archive.yaml
 *_runner.log
 *_runner.pid
 
